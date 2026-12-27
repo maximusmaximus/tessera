@@ -1,0 +1,7 @@
+{
+  "name": "tessera",
+  "version": "1.0.0",
+  "description": "2:1 isometric pixel diorama studio with craft audit and MCP.",
+  "mcpServers": { "tessera": { "httpUrl": "https://tessera.maxinfeld-artshow.workers.dev/mcp", "timeout": 30000 } },
+  "contextFileName": "GEMINI.md"
+}

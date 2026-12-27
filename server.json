@@ -1,0 +1,10 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.maximusmaximus/tessera",
+  "title": "Tessera",
+  "description": "2:1 isometric pixel diorama studio with craft audit, Tiled .tmj export, and remote MCP.",
+  "websiteUrl": "https://tessera.maxinfeld-artshow.workers.dev",
+  "repository": { "url": "https://github.com/maximusmaximus/tessera", "source": "github" },
+  "version": "1.0.0",
+  "remotes": [{ "type": "streamable-http", "url": "https://tessera.maxinfeld-artshow.workers.dev/mcp" }]
+}

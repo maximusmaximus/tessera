@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Tessera — 2:1 Isometric Pixel Diorama Studio</title>
+  <link rel="mcp" href="/mcp" />
+  <link rel="alternate" type="text/markdown" href="/llms.txt" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="boot-loader" class="boot-loader" role="status" aria-label="Loading Tessera">
+    <svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
+      <rect class="iso-tile" x="14" y="14" width="10" height="10" />
+      <rect class="iso-tile" x="27" y="14" width="10" height="10" />
+      <rect class="iso-tile" x="40" y="14" width="10" height="10" />
+      <rect class="iso-tile" x="14" y="27" width="10" height="10" />
+      <rect class="iso-tile center" x="27" y="27" width="10" height="10" />
+      <rect class="iso-tile" x="40" y="27" width="10" height="10" />
+      <rect class="iso-tile" x="14" y="40" width="10" height="10" />
+      <rect class="iso-tile" x="27" y="40" width="10" height="10" />
+      <rect class="iso-tile" x="40" y="40" width="10" height="10" />
+    </svg>
+  </div>
+
+  <header class="topbar">
+    <div>
+      <h1>Tessera</h1>
+      <p class="subtitle">2:1 pixel-locked isometric diorama studio with greybox sculpting, stepped 2.5D water, and a craft-audit lens.</p>
+    </div>
+    <div id="pages-banner" class="banner" hidden>
+      Static GitHub Pages demo — cloud sync, phone pairing &amp; live OG cards run on <a href="https://tessera.maxinfeld-artshow.workers.dev">Tessera Cloud</a>.
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel" aria-labelledby="stage-h">
+      <div class="head">
+        <h2 id="stage-h">Isometric Stage</h2>
+        <button class="info-btn" type="button" aria-label="About Isometric Stage" aria-expanded="false" aria-controls="info-stage">i</button>
+      </div>
+      <div id="info-stage" class="popover" hidden>Nearest-neighbor 2:1 isometric canvas locked to (+0, +0). Click tiles to sculpt elevation or paint water.</div>
+      <canvas id="iso-canvas" width="640" height="420" aria-label="Isometric diorama preview"></canvas>
+      <label for="wipe-input">Greybox / Pixel Split Wipe: <span id="wipe-val">100%</span></label>
+      <input id="wipe-input" type="range" min="0" max="100" value="100" />
+    </section>
+
+    <div class="stack">
+      <section class="panel" aria-labelledby="ladder-h">
+        <div class="head">
+          <h2 id="ladder-h">Grid Ladder &amp; Lighting</h2>
+          <button class="info-btn" type="button" aria-label="About Grid Ladder and Lighting" aria-expanded="false" aria-controls="info-ladder">i</button>
+        </div>
+        <div id="info-ladder" class="popover" hidden>Start on the 3×3 nine-tile starter platter or expand to 6×4 / 7×6 courtyards. Switch time-of-day lighting pass cleanly.</div>
+        <div class="row">
+          <select id="preset-select" aria-label="Choose diorama preset">
+            <option value="starter">Courtyard Basin (3×3)</option>
+            <option value="terrace">Stepped Terrace (6×4)</option>
+          </select>
+          <select id="light-select" aria-label="Choose time of day lighting">
+            <option value="sunset">Sunset</option>
+            <option value="dawn">Dawn</option>
+            <option value="night">Night</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="mat-h">
+        <div class="head">
+          <h2 id="mat-h">Materials &amp; Sculpt</h2>
+          <button class="info-btn" type="button" aria-label="About Materials and Sculpt" aria-expanded="false" aria-controls="info-mat">i</button>
+        </div>
+        <div id="info-mat" class="popover" hidden>Select a brush tool and click any tile on the stage (or use Raise Center / Flood Basin).</div>
+        <div class="row">
+          <button id="raise-btn" type="button">Raise Center</button>
+          <button id="water-btn" type="button">Toggle Water Basin</button>
+          <button id="tree-btn" type="button">Toggle Lantern / Tree</button>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="audit-h">
+        <div class="head">
+          <h2 id="audit-h">Craft Audit Lens</h2>
+          <button class="info-btn" type="button" aria-label="About Craft Audit Lens" aria-expanded="false" aria-controls="info-audit">i</button>
+        </div>
+        <div id="info-audit" class="popover" hidden>Verifies silhouette contrast, (+0, +0) seam continuity, and frame-locked motion before export.</div>
+        <ul id="audit-list" class="audit-list"></ul>
+      </section>
+
+      <section class="panel" aria-labelledby="share-h">
+        <div class="head">
+          <h2 id="share-h">Export, Pairing &amp; Share</h2>
+          <button class="info-btn" type="button" aria-label="About Export Pairing and Share" aria-expanded="false" aria-controls="info-share">i</button>
+        </div>
+        <div id="info-share" class="popover" hidden>Export PNG, .tessera.json, or Tiled-compatible .tmj isometric map; share a remixable URL; or pair a phone sun controller.</div>
+        <div class="row">
+          <button id="png-btn" type="button">Export PNG</button>
+          <button id="tmj-btn" type="button">Export Tiled (.tmj)</button>
+          <button id="json-btn" type="button">Export JSON</button>
+          <button id="share-btn" type="button" class="primary">Copy Share Link</button>
+          <button id="pair-btn" type="button">Pair Phone</button>
+        </div>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <a href="/privacy">Privacy &amp; Cookies</a> ·
+    <a href="/terms">Terms</a> ·
+    <a href="/llms.txt">For AI Agents (MCP / llms.txt)</a> ·
+    <a href="https://github.com/maximusmaximus/tessera">GitHub</a> ·
+    <a href="https://github.com/maximusmaximus/atelier">Atelier Spec</a>
+  </footer>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

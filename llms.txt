@@ -1,0 +1,8 @@
+# Tessera
+
+2:1 isometric pixel diorama studio built from https://github.com/maximusmaximus/atelier.
+
+- Live: https://tessera.maxinfeld-artshow.workers.dev
+- Pages: https://maximusmaximus.github.io/tessera/
+- MCP: https://tessera.maxinfeld-artshow.workers.dev/mcp
+- Stdio: `node scripts/mcp-stdio.mjs`

@@ -1,0 +1,55 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tessera",
+  "main": "src/worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/healthz", "/mcp", "/.well-known/*", "/llms.txt", "/s/*", "/og/*", "/api/*", "/ws/*", "/privacy", "/terms"]
+  },
+  "observability": { "enabled": true },
+  "vars": {
+    "APP_NAME": "tessera",
+    "APP_TITLE": "Tessera",
+    "SPEC_REPO": "maximusmaximus/atelier",
+    "PAGES_URL": "https://maximusmaximus.github.io/tessera/"
+  },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "tessera-db", "database_id": "8694c294-1b86-4f38-9a9c-8d3101d3642a" }
+  ],
+  "r2_buckets": [
+    { "binding": "MEDIA", "bucket_name": "tessera-media" }
+  ],
+  "kv_namespaces": [
+    { "binding": "KV", "id": "98085e292112491dbb9f346dfdd6fae7" }
+  ],
+  "durable_objects": {
+    "bindings": [
+      { "name": "PAIRING_ROOM", "class_name": "PairingRoom" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["PairingRoom"] }
+  ],
+  "env": {
+    "staging": {
+      "name": "tessera-staging",
+      "vars": { "APP_NAME": "tessera", "APP_TITLE": "Tessera (Staging)", "SPEC_REPO": "maximusmaximus/atelier", "PAGES_URL": "https://maximusmaximus.github.io/tessera/" }
+    },
+    "production": {
+      "name": "tessera",
+      "vars": { "APP_NAME": "tessera", "APP_TITLE": "Tessera", "SPEC_REPO": "maximusmaximus/atelier", "PAGES_URL": "https://maximusmaximus.github.io/tessera/" },
+      "d1_databases": [
+        { "binding": "DB", "database_name": "tessera-db", "database_id": "8694c294-1b86-4f38-9a9c-8d3101d3642a" }
+      ],
+      "r2_buckets": [
+        { "binding": "MEDIA", "bucket_name": "tessera-media" }
+      ],
+      "kv_namespaces": [
+        { "binding": "KV", "id": "98085e292112491dbb9f346dfdd6fae7" }
+      ]
+    }
+  }
+}
